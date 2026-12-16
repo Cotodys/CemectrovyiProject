@@ -1,39 +1,36 @@
+using Microsoft.Win32.SafeHandles;
+using Unity.VisualScripting;
 using UnityEngine;
 
-public class BoxPool : MonoBehaviour
+public class GenerateBoxs : MonoBehaviour
 {
+    [SerializeField] private GameObject _boxes;
     [SerializeField] private Transform _player;
-    [SerializeField] private GameObject _boxPrefab;
-    [SerializeField] private int _count = 10;
-
-    private Transform[] _boxes;
+    [SerializeField] private int _poolSize = 10;
 
     private void Start()
     {
-        _boxes = new Transform[_count];
-
-        for (int i = 0; i != _count; i++)
+        for (int i = 0; i < _poolSize; i++)
         {
-            float randomX = Random.Range(-4f, 4f);
-            float startY = -5f - (i * 2f);
-            Vector3 spawnPos = new Vector3(randomX, startY, 0f);
-
-            GameObject newBox = Instantiate(_boxPrefab, spawnPos, Quaternion.identity);
-            _boxes[i] = newBox.transform;
+            Vector3 spawnPos = transform.position + RandomIndex();
+            Instantiate(_boxes, spawnPos, Quaternion.identity);
         }
     }
 
     private void Update()
     {
-        for (int i = 0; i != _boxes.Length; i++)
-        {
-            if (_boxes[i].position.y - _player.position.y > 7f)
-            {
-                float randomX = Random.Range(-6f, 6f);
-                float newY = _player.position.y - 7f;
+        transform.position = new Vector3(transform.position.x, _player.transform.position.y + 10f, transform.position.z);
+    }
 
-                _boxes[i].position = new Vector3(randomX, newY, 0f);
-            }
-        }
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        collision.transform.position = transform.position + RandomIndex();
+    }
+
+    private Vector3 RandomIndex()
+    {
+        float randomX = Random.Range(-9f, -0.5f);
+        float randomY = Random.Range(-15f, -10f);
+        return new Vector3(randomX, randomY, 0);
     }
 }

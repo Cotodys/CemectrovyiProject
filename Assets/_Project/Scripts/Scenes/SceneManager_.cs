@@ -8,7 +8,7 @@ public class SceneManager_ : MonoBehaviour
     public void SwitchScene(string targetScene)
     {
         SceneToLoad = targetScene;
-        SceneManager.LoadScene("LoadingScene");
+        SceneManager.LoadScene(targetScene);
     }
     
 }
