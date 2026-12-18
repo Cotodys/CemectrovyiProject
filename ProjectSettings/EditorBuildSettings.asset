@@ -15,10 +15,13 @@ EditorBuildSettings:
     path: Assets/_Project/Scenes/LevelScenes/LevelThree.unity
     guid: 468c75c7f86cd0642b108ee43c8376d2
   - enabled: 1
-    path: Assets/_Project/Scenes/LevelScenes/LevelOne.unity
+    path: Assets/_Project/Scenes/LevelScenes/BloodRunForSceneOne.unity
     guid: 74b20e5e929c4334d9300ec58213e1e6
   - enabled: 1
     path: Assets/_Project/Scenes/LevelScenes/LevelTwo.unity
     guid: acd80ccfd2dcd5f488bb5757bb625268
+  - enabled: 1
+    path: Assets/_Project/Scenes/LevelScenes/LevelOne.unity
+    guid: 1d40e7688f0e66a439582373305bfefd
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
